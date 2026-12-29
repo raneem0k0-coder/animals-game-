@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ماذا تأكل الحيوانات؟ — متجر العقول المضيئة</title>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#fff7ed;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:16px;color:#1f2937}
+.box{width:100%;max-width:560px;background:#fff;border-radius:20px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,.08);text-align:center}
+.brand{font-size:13px;font-weight:700;color:#c2410c;margin-bottom:6px;letter-spacing:.2px}
+.animal{font-size:60px;margin:10px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+button{padding:12px;border:2px solid #e5e7eb;border-radius:12px;background:#fff;font-size:16px;font-weight:700;cursor:pointer;transition:transform .1s ease,background .15s ease}
+button:hover{transform:translateY(-1px)}
+.ok{background:#dcfce7;border-color:#16a34a;color:#14532d}
+.bad{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.nav{display:flex;justify-content:space-between;gap:10px}
+.primary{background:#f97316;color:#fff;border:0}
+#msg{min-height:24px;font-weight:700;margin:8px 0}
+footer{text-align:center;margin-top:16px;font-size:12px;color:#6b7280}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="brand">متجر العقول المضيئة</div>
+  <div id="info">المرحلة 1 / 28</div>
+  <div class="animal" id="emoji">🦁</div>
+  <h2 id="q">الأسد يأكل</h2>
+  <div id="msg"></div>
+  <div class="grid" id="opts"></div>
+  <div class="nav">
+    <button type="button" onclick="move(-1)">السابق</button>
+    <button type="button" class="primary" onclick="move(1)">التالي</button>
+  </div>
+  <footer>جميع الحقوق محفوظة © متجر العقول المضيئة</footer>
+</div>
+<script>
+const S=[
+["أ","الأسد","يأكل","🦁","اللحوم 🥩",["العشب 🌿","موز 🍌","خبز 🍞"]],
+["ب","البقرة","تأكل","🐄","العشب 🌱",["سمك 🐠","لحم 🍗","كيك 🧁"]],
+["ت","التمساح","يأكل","🐊","السمك 🐟",["موز 🍌","جزر 🥕","جبن 🧀"]],
+["ث","الثعلب","يأكل","🦊","الدجاج 🍗",["عشب 🌿","بطيخ 🍉","خبز 🍞"]],
+["ج","الجمل","يأكل","🐪","النبات 🌵",["لحوم 🥩","بيتزا 🍕","بيض 🥚"]],
+["ح","الحصان","يأكل","🐴","الجزر 🥕",["سمك 🐟","حلوى 🍫","برقر 🍔"]],
+["خ","الخروف","يأكل","🐑","العشب 🌿",["سمك 🐟","برقر 🍔","عسل 🍯"]],
+["د","الدب","يأكل","🐻","العسل 🍯",["قش 🌾","خبز 🥖","ملح 🧂"]],
+["ذ","الذئب","يأكل","🐺","اللحوم 🥩",["تفاح 🍏","حليب 🥛","أرز 🍚"]],
+["ر","الراكون","يأكل","🦝","الفواكه 🍇",["عشب 🌿","قهوة ☕","ملح 🧂"]],
+["ز","الزرافة","تأكل","🦒","الأوراق 🍃",["لحوم 🍖","آيس كريم 🍨","بيض 🍳"]],
+["س","السنجاب","يأكل","🐿️","البندق 🥜",["لحم 🥩","بيتزا 🍕","حساء 🍲"]],
+["ش","الشمبانزي","يأكل","🐒","الموز 🍌",["لحوم 🥩","خبز 🍞","ثلج 🧊"]],
+["ص","الصقر","يأكل","🦅","اللحوم 🍗",["جزر 🥕","عنب 🍇","بسكويت 🍪"]],
+["ض","الضفدع","يأكل","🐸","الحشرات 🪲",["تفاح 🍎","برقر 🍔","جبن 🧀"]],
+["ط","الطاووس","يأكل","🦚","الحبوب 🫐",["لحوم 🥩","بيتزا 🍕","آيس كريم 🍦"]],
+["ظ","الظبي","يأكل","🦌","الأعشاب 🌿",["سمك 🐟","دجاج 🍗","كيك 🎂"]],
+["ع","العصفور","يأكل","🐦","الحبوب 🌾",["بطاطس 🍟","برقر 🍔","بطيخ 🍉"]],
+["غ","الغزال","يأكل","🦌","الثمار 🍓",["لحوم 🥩","بيتزا 🍕","بيض 🥚"]],
+["ف","الفيل","يأكل","🐘","الفواكه 🍉",["سمك 🐟","دجاج 🍗","آيس كريم 🍨"]],
+["ق","القرد","يأكل","🐵","الموز 🍌",["لحوم 🥩","خبز 🍞","حليب 🥛"]],
+["ك","القطة","تأكل","🐱","السمك 🐟",["عشب 🌿","قهوة ☕","ليمون 🍋"]],
+["ل","اللاما","تأكل","🦙","التبن 🌾",["سمك 🐟","بيتزا 🍕","كيك 🧁"]],
+["م","الماعز","تأكل","🐐","الأعشاب 🌿",["لحوم 🥩","آيس كريم 🍨","بطاطس 🍟"]],
+["ن","النمر","يأكل","🐯","اللحوم 🥩",["فواكه 🍎","عشب 🌱","خبز 🍞"]],
+["هـ","الهدهد","يأكل","🐦","الحشرات 🐛",["برقر 🍔","بطيخ 🍉","حليب 🥛"]],
+["و","الوزة","تأكل","🪿","الحبوب 🌾",["لحوم 🥩","بيتزا 🍕","قهوة ☕"]],
+["ي","اليربوع","يأكل","🦘","البذور 🌱",["لحوم 🥩","آيس كريم 🍨","جبن 🧀"]]
+];
+let i=0,ctx;
+function beep(f){try{ctx=ctx||new(window.AudioContext||webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.12)}catch{}}
+function draw(){
+  const[l,a,v,e,ok,bads]=S[i];
+  info.textContent=`المرحلة ${i+1} / 28 — حرف (${l})`;
+  emoji.textContent=e; q.textContent=`${a} ${v}`; msg.textContent="";
+  const list=[{t:ok,ok:1},...bads.map(t=>({t,ok:0}))].sort((x,y)=>(x.t.length+i)%3-(y.t.length+i)%3);
+  opts.innerHTML="";
+  list.forEach(x=>{
+    const b=document.createElement("button"); b.type="button"; b.textContent=x.t;
+    b.onclick=()=>{if(x.ok){b.className="ok";msg.textContent="ممتاز!";beep(780)}else{b.className="bad";msg.textContent="جرّب مرة أخرى";beep(240)}};
+    opts.appendChild(b);
+  });
+}
+function move(d){i=(i+d+S.length)%S.length;draw()}
+draw();
+</script>
+</body>
+</html>
